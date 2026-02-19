@@ -34,30 +34,23 @@ def register():
         email = request.form['email'].strip()
         password = request.form['password']
 
-        # ---- VALIDATION START ----
-
-        # 1. Name not empty
+      
         if not name:
             return render_template("register.html", error="Name is required")
 
-        # 2. Email not empty
         if not email:
             return render_template("register.html", error="Email is required")
 
-        # 3. Password not empty
         if not password:
             return render_template("register.html", error="Password is required")
 
-        # 4. Password length check
         if len(password) < 6:
             return render_template("register.html", error="Password must be at least 6 characters")
 
-        # 5. Email uniqueness check
         existing_user = User.query.filter_by(email=email).first()
         if existing_user:
             return render_template("register.html", error="Email already registered")
 
-        # ---- VALIDATION END ----
 
         new_user = User(name=name, email=email, password=password)
         db.session.add(new_user)
