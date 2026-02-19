@@ -1,4 +1,4 @@
-from flask import Flask, render_template,request,redirect,session
+from flask import Flask, flash, render_template,request,redirect,session
 from flask_sqlalchemy import SQLAlchemy
 import bcrypt
 
@@ -56,6 +56,7 @@ def register():
         db.session.add(new_user)
         db.session.commit()
 
+        flash("Registration successful! Please log in.")
         return redirect('/login')
 
     return render_template("register.html")
